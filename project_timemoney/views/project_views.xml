@@ -15,7 +15,7 @@
                         type="object"
                         icon="fa-clock-o"
                         groups="hr_timesheet.group_hr_timesheet_user"
-                        attrs="{'invisible': [('allow_timesheets', '=', False)]}">
+                        invisible="not allow_timesheets">
                     <div class="o_field_widget o_stat_info">
                         <span class="o_stat_value">
                             <field name="project_total_hours" nolabel="1" widget="float_time"/>
@@ -30,7 +30,7 @@
                         type="object"
                         icon="fa-line-chart"
                         groups="analytic.group_analytic_accounting"
-                        attrs="{'invisible': [('analytic_account_id', '=', False)]}">
+                        invisible="not analytic_account_id">
                     <div class="o_field_widget o_stat_info">
                         <span class="o_stat_value">
                             <field name="analytic_account_balance" nolabel="1" widget="monetary"/>
@@ -45,7 +45,7 @@
                         name="action_view_confirmed_budgets"
                         type="object"
                         icon="fa-money"
-                        attrs="{'invisible': [('analytic_account_id', '=', False)]}">
+                        invisible="not analytic_account_id">
                     <div class="o_field_widget o_stat_info">
                         <span class="o_stat_value">
                             <field name="project_budget" nolabel="1" widget="monetary"/>
@@ -60,7 +60,7 @@
 
     <!-- ── Vista lista/árbol: columnas opcionales ── -->
     <record id="project_project_view_tree_zverp" model="ir.ui.view">
-        <field name="name">project.project.tree.zverp</field>
+        <field name="name">project.project.list.zverp</field>
         <field name="model">project.project</field>
         <field name="inherit_id" ref="project.view_project"/>
         <field name="arch" type="xml">

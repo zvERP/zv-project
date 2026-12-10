@@ -26,10 +26,10 @@ class ProjectProject(models.Model):
 
     @api.depends('timesheet_ids.unit_amount')
     def _compute_project_total_hours(self):
-        data = self.env['account.analytic.line'].read_group(
+        data = self.env['account.analytic.line']._read_group(
             [('project_id', 'in', self.ids)],
-            ['project_id', 'unit_amount'],
             ['project_id'],
+            ['unit_amount:sum'],
         )
         mapped = {d['project_id'][0]: d['unit_amount'] for d in data}
         for project in self:
