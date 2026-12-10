@@ -11,7 +11,7 @@
                         name="action_open_matrix_room"
                         type="object"
                         icon="fa-comments"
-                        attrs="{'invisible': [('matrix_room_id', '=', False)]}">
+                        invisible="not matrix_room_id">
                     <div class="o_field_widget o_stat_info">
                         <span class="o_stat_text">Matrix Room</span>
                     </div>
@@ -23,7 +23,7 @@
                 <field name="matrix_room_url"
                        widget="url"
                        readonly="1"
-                       attrs="{'invisible': [('matrix_room_url', '=', False)]}"/>
+                       invisible="not matrix_room_url"/>
             </xpath>
         </field>
     </record>

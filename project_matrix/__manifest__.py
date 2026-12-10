@@ -1,6 +1,6 @@
 {
     'name': 'Project Matrix',
-    'version': '16.0.1.0.0',
+    'version': "18.0.1.0.0",
     'category': 'Project',
     'summary': 'Link projects to Matrix rooms',
     'depends': ['project'],
