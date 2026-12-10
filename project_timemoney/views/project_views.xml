@@ -30,7 +30,7 @@
                         type="object"
                         icon="fa-line-chart"
                         groups="analytic.group_analytic_accounting"
-                        invisible="not analytic_account_id">
+                        invisible="not account_id">
                     <div class="o_field_widget o_stat_info">
                         <span class="o_stat_value">
                             <field name="analytic_account_balance" nolabel="1" widget="monetary"/>
@@ -45,7 +45,7 @@
                         name="action_view_confirmed_budgets"
                         type="object"
                         icon="fa-money"
-                        invisible="not analytic_account_id">
+                        invisible="not account_id">
                     <div class="o_field_widget o_stat_info">
                         <span class="o_stat_value">
                             <field name="project_budget" nolabel="1" widget="monetary"/>
@@ -64,7 +64,7 @@
         <field name="model">project.project</field>
         <field name="inherit_id" ref="project.view_project"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='analytic_account_id']" position="after">
+            <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="project_total_hours"
                        string="Total Horas"
                        widget="float_time"
