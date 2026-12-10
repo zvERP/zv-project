@@ -6,7 +6,7 @@
         <field name="model">project.task</field>
         <field name="inherit_id" ref="project.view_task_kanban_inherit_my_task"/>
         <field name="arch" type="xml">
-            <xpath expr="//div[hasclass('o_dropdown_kanban')]//a[@type='edit']" position="after">
+            <xpath expr="//t[@t-name='menu']/div[@role='separator']" position="before">
                 <a t-if="widget.editable" role="menuitem" type="object" name="action_archive" class="dropdown-item">Archive</a>
                 <a t-if="widget.deletable" role="menuitem" type="delete" class="dropdown-item">Delete</a>
             </xpath>

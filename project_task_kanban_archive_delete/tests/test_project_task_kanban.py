@@ -10,9 +10,14 @@ class TestProjectTaskKanban(TransactionCase):
         arch = self.env['project.task'].get_view(view.id, 'kanban')['arch']
         return etree.fromstring(arch)
 
+    def _get_menu(self, view_xmlid):
+        # Since 17.0 the kanban card dropdown items live in the "menu"
+        # template of the kanban arch, there is no "o_dropdown_kanban" div.
+        arch = self._get_kanban_arch(view_xmlid)
+        return arch.xpath("//t[@t-name='menu']")[0]
+
     def test_my_tasks_kanban_has_archive_and_delete(self):
-        arch = self._get_kanban_arch('project.view_task_kanban_inherit_my_task')
-        menu = arch.xpath("//div[hasclass('o_dropdown_kanban')]")[0]
+        menu = self._get_menu('project.view_task_kanban_inherit_my_task')
         self.assertTrue(menu.xpath(".//a[@type='object'][@name='action_archive']"))
         self.assertTrue(menu.xpath(".//a[@type='delete']"))
 
