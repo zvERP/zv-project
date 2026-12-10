@@ -1,6 +1,6 @@
 {
     'name': 'Project task kanban archive and delete',
-    'version': '16.0.1.0.0',
+    'version': "18.0.1.0.0",
     'category': 'Project',
     'summary': 'Archive and delete tasks from the My Tasks kanban card menu',
     'depends': ['project'],
