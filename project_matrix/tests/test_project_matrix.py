@@ -1,7 +1,7 @@
 from lxml import etree
 
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests.common import Form, TransactionCase
+from odoo.tests import Form, TransactionCase
 
 from odoo.addons.project_matrix.models.project_project import MATRIX_BASE_URL_PARAM
 
@@ -130,17 +130,17 @@ class TestProjectMatrix(TransactionCase):
         document = etree.fromstring(arch)
 
         matrix_room_ids = document.xpath(
-            "//div[@name='dates']/following-sibling::field"
+            "//field[@name='date']/following-sibling::field"
             "[@name='matrix_room_id']"
         )
         matrix_room_urls = document.xpath(
-            "//div[@name='dates']/following-sibling::field"
+            "//field[@name='date']/following-sibling::field"
             "[@name='matrix_room_url']"
         )
         self.assertEqual(len(matrix_room_ids), 1)
         self.assertEqual(len(matrix_room_urls), 1)
         allocated_hours = document.xpath(
-            "//div[@name='dates']/following-sibling::field"
+            "//field[@name='date']/following-sibling::field"
             "[@name='allocated_hours']"
         )
         if allocated_hours:
@@ -154,4 +154,20 @@ class TestProjectMatrix(TransactionCase):
                 "//page[@name='settings']//field"
                 "[@name='matrix_room_id' or @name='matrix_room_url']"
             )
+        )
+
+    def test_base_url_is_in_project_settings(self):
+        view = self.env.ref('project_matrix.res_config_settings_view_form_matrix')
+        arch = self.env['res.config.settings'].get_view(view.id, 'form')['arch']
+        document = etree.fromstring(arch)
+
+        # Since 18.0 the settings are grouped by <app>/<block>/<setting>.
+        self.assertEqual(
+            len(
+                document.xpath(
+                    "//app[@name='project']//block[@id='matrix_settings']"
+                    "//field[@name='matrix_base_url']"
+                )
+            ),
+            1,
         )

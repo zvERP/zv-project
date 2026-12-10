@@ -17,7 +17,7 @@
                     </div>
                 </button>
             </xpath>
-            <xpath expr="//div[@name='dates']" position="after">
+            <xpath expr="//field[@name='date']" position="after">
                 <field name="matrix_room_id"
                        placeholder="Paste a room URL or !room:example.com"/>
                 <field name="matrix_room_url"
