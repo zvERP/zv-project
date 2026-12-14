@@ -1,0 +1,74 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: project_timemoney\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Galician\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: project_timemoney
+#. odoo-python
+#: code:addons/project_timemoney/models/project_project.py:0
+#, python-format
+msgid "%(name)s's Confirmed Budgets"
+msgstr "Orzamentos confirmados de %(name)s"
+
+#. module: project_timemoney
+#: model_terms:ir.ui.view,arch_db:project_timemoney.project_project_view_form_zverp
+msgid "<span class=\"o_stat_text\">Budget</span>"
+msgstr "<span class=\"o_stat_text\">Orzamento</span>"
+
+#. module: project_timemoney
+#: model_terms:ir.ui.view,arch_db:project_timemoney.project_project_view_form_zverp
+msgid "<span class=\"o_stat_text\">Gross Margin</span>"
+msgstr "<span class=\"o_stat_text\">Marxe bruta</span>"
+
+#. module: project_timemoney
+#: model_terms:ir.ui.view,arch_db:project_timemoney.project_project_view_form_zverp
+msgid "<span class=\"o_stat_text\">Hours</span>"
+msgstr "<span class=\"o_stat_text\">Horas</span>"
+
+#. module: project_timemoney
+#: model:ir.model.fields,field_description:project_timemoney.field_project_project__analytic_account_balance
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: project_timemoney
+#: model:ir.model.fields,field_description:project_timemoney.field_project_project__project_budget
+#: model_terms:ir.ui.view,arch_db:project_timemoney.project_project_view_tree_zverp
+msgid "Budget"
+msgstr "Orzamento"
+
+#. module: project_timemoney
+#: model:ir.model,name:project_timemoney.model_project_project
+msgid "Project"
+msgstr "Proxecto"
+
+#. module: project_timemoney
+#: model_terms:ir.ui.view,arch_db:project_timemoney.project_project_view_tree_zverp
+msgid "Rendimiento"
+msgstr "Rendemento"
+
+#. module: project_timemoney
+#: model:ir.model.fields,help:project_timemoney.field_project_project__project_total_hours
+msgid "Sum of hours logged in timesheets for this project"
+msgstr "Suma das horas rexistradas nas follas de horas do proxecto"
+
+#. module: project_timemoney
+#: model_terms:ir.ui.view,arch_db:project_timemoney.project_project_view_tree_zverp
+msgid "Total Horas"
+msgstr "Total horas"
+
+#. module: project_timemoney
+#: model:ir.model.fields,field_description:project_timemoney.field_project_project__project_total_hours
+msgid "Total Hours"
+msgstr "Total de horas"
+
+#. module: project_timemoney
+#: model:ir.model.fields,help:project_timemoney.field_project_project__project_budget
+msgid "Untaxed amount of the sale order linked to this project"
+msgstr "Importe sen impostos do pedido de venda vinculado ao proxecto"
